@@ -61,18 +61,19 @@
 
 ### 1. Install
 
-Copy the `idea-to-blueprint` skill directory into the skill discovery folder used by your coding agent:
+Install into the project where you want to use the skill. With Node.js and npm installed, run:
 
 ```bash
-# Example for agents using ~/.gemini/config/skills/
-cp -r idea-to-blueprint ~/.gemini/config/skills/idea-to-blueprint
+npx --yes skills@1.13.1 add inov8ing/idea-to-blueprint-for-aiskill --skill idea-to-blueprint -a codex -a claude-code -y
 ```
 
-> **Note:** Installation paths vary by agent tool. Follow your agent's skill documentation.
+This project-local command is verified with Skills CLI 1.13.1 and Node.js 24.24 on Linux. It installs the full skill directory under `.agents/skills/idea-to-blueprint` for Codex and links it from `.claude/skills/idea-to-blueprint` for Claude Code. It does not run the blueprint workflow. Review the skill before using it. To target only one agent, omit the other `-a` option.
+
+Prefer manual installation? Clone the repository and copy its contents, including `SKILL.md`, `agents/`, `references/`, and `templates/`, into a directory named `idea-to-blueprint` in your agent's skill discovery folder. The repository name and skill name are different.
 
 ### 2. Use
 
-Simply describe your product idea to your agent. The skill activates automatically when you:
+Explicitly invoke `$idea-to-blueprint` in Codex or `/idea-to-blueprint` in Claude Code, then describe your product idea. Depending on your agent's skill discovery settings, it may also activate automatically when you:
 
 - Share a **new product idea**
 - Ask to **plan, design, or architect** a product
@@ -129,7 +130,7 @@ This skill is **agent-agnostic** and works with any AI coding assistant that sup
 
 - **Google Antigravity / Gemini** — Place in `~/.gemini/config/skills/`
 - **Cursor** — Place in `.cursor/skills/` or equivalent
-- **Claude Code / Codex** — Use `AGENTS.md` trigger template (included)
+- **Claude Code / Codex** — Use the project-local install command above, or copy the full skill to `.claude/skills/idea-to-blueprint/` or `.agents/skills/idea-to-blueprint/` respectively. See [Claude Code skills](https://code.claude.com/docs/en/skills) and [Codex skills](https://developers.openai.com/codex/skills).
 - **Other agents** — Follow your agent's skill loading docs
 
 ## 🤝 Contributing
